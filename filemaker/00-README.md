@@ -179,3 +179,9 @@ Add, edit and delete the FCB delivery locations (the `Address` table), laid out 
 Unity_SimpleQ wraps each delivery as `{message, messageId, queueId}`, so `Unity_PO::extractaWebhook`
 found no data and left POs blank while the queue said "Delivered". See **16-extracta-unwrap.md**
 (snippet 16, 3 steps pasted into Unity_PO).
+
+## 11/25/26: Ship-to company from order notes
+
+`process data - individual` was sending the whole `additional_details` note as the ship-to company
+when the note had no commas, and PrintSmith rejected it (`DataException`, order 7305RotaryYouth8).
+See **17-company-guard.md** (snippet 17 replaces step 125 with 2 steps).
